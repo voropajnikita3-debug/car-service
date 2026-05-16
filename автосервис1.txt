@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrivePoint — Автосервис</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#0d0d0d;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:#ff3c00;
+      color:#fff;
+    }
+
+    .container{
+      width:100%;
+      max-width:1250px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:999;
+      background:rgba(10,10,10,.85);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .header-inner{
+      height:90px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+
+    .logo h2{
+      font-size:28px;
+      font-weight:800;
+      color:#fff;
+    }
+
+    .logo span{
+      font-size:12px;
+      letter-spacing:5px;
+      margin-top:8px;
+      color:#ff3c00;
+    }
+
+    nav{
+      display:flex;
+      gap:35px;
+      align-items:center;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#fff;
+      font-weight:500;
+      transition:.3s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      background:#ff3c00;
+      transition:.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    .header-btn{
+      padding:16px 30px;
+      background:#ff3c00;
+      color:#fff;
+      text-decoration:none;
+      border-radius:14px;
+      font-weight:700;
+      transition:.35s;
+      box-shadow:0 10px 30px rgba(255,60,0,.35);
+    }
+
+    .header-btn:hover{
+      transform:translateY(-4px);
+      background:#ff5722;
+    }
+
+    .hero{
+      min-height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, rgba(0,0,0,.9) 20%, rgba(0,0,0,.45));
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:760px;
+      animation:fadeUp 1.1s ease;
+    }
+
+    .hero-sub{
+      color:#ff3c00;
+      font-size:20px;
+      font-weight:600;
+      margin-bottom:20px;
+      letter-spacing:1px;
+    }
+
+    .hero h1{
+      font-size:78px;
+      line-height:1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero p{
+      font-size:21px;
+      line-height:1.7;
+      color:#d7d7d7;
+      max-width:650px;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px 34px;
+      border-radius:16px;
+      text-decoration:none;
+      font-weight:700;
+      transition:.35s;
+    }
+
+    .btn-primary{
+      background:#ff3c00;
+      color:white;
+      box-shadow:0 10px 30px rgba(255,60,0,.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+      background:#ff5722;
+    }
+
+    .btn-outline{
+      border:1px solid rgba(255,255,255,.25);
+      color:white;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,.06);
+    }
+
+    .btn-outline:hover{
+      background:white;
+      color:#111;
+      transform:translateY(-5px);
+    }
+
+    .stats{
+      margin-top:-90px;
+      position:relative;
+      z-index:10;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+    }
+
+    .stat-card{
+      background:#151515;
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:26px;
+      padding:40px 30px;
+      text-align:center;
+      transition:.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .stat-card:hover{
+      transform:translateY(-10px);
+      border-color:#ff3c00;
+    }
+
+    .stat-card h3{
+      font-size:44px;
+      color:#ff3c00;
+      margin-bottom:15px;
+    }
+
+    .stat-card p{
+      color:#c8c8c8;
+      line-height:1.7;
+    }
+
+    section{
+      padding:130px 0;
+      position:relative;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title span{
+      color:#ff3c00;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      display:block;
+      margin-bottom:16px;
+    }
+
+    .section-title h2{
+      font-size:56px;
+      line-height:1.1;
+    }
+
+    .services{
+      background:#111;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .service-card{
+      background:#171717;
+      border-radius:30px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.06);
+      transition:.45s;
+      position:relative;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      border-color:#ff3c00;
+      box-shadow:0 20px 50px rgba(255,60,0,.14);
+    }
+
+    .service-card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .service-content{
+      padding:30px;
+    }
+
+    .service-content h3{
+      font-size:28px;
+      margin-bottom:14px;
+    }
+
+    .service-content p{
+      color:#c9c9c9;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .service-content a{
+      text-decoration:none;
+      color:#ff3c00;
+      font-weight:700;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:32px;
+      object-fit:cover;
+      min-height:620px;
+    }
+
+    .about-content h2{
+      font-size:58px;
+      line-height:1.1;
+      margin-bottom:30px;
+    }
+
+    .about-content p{
+      color:#d3d3d3;
+      line-height:1.9;
+      font-size:18px;
+      margin-bottom:25px;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .feature{
+      background:#171717;
+      border-radius:22px;
+      padding:25px;
+      border:1px solid rgba(255,255,255,.07);
+    }
+
+    .feature h4{
+      margin-bottom:12px;
+      color:#ff3c00;
+      font-size:22px;
+    }
+
+    .cta{
+      background:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      position:relative;
+      text-align:center;
+    }
+
+    .cta::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.75);
+    }
+
+    .cta-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .cta h2{
+      font-size:64px;
+      max-width:900px;
+      margin:0 auto 25px;
+      line-height:1.1;
+    }
+
+    .cta p{
+      color:#d4d4d4;
+      max-width:750px;
+      margin:0 auto 45px;
+      line-height:1.9;
+      font-size:20px;
+    }
+
+    .reviews{
+      background:#111;
+    }
+
+    .reviews-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .review-card{
+      background:#171717;
+      border-radius:30px;
+      padding:35px;
+      border:1px solid rgba(255,255,255,.07);
+      transition:.4s;
+    }
+
+    .review-card:hover{
+      transform:translateY(-10px);
+      border-color:#ff3c00;
+    }
+
+    .review-card p{
+      color:#d0d0d0;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .review-author h4{
+      font-size:24px;
+      margin-bottom:6px;
+    }
+
+    .review-author span{
+      color:#ff3c00;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+    }
+
+    .contact-box{
+      background:#171717;
+      padding:45px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .contact-box h3{
+      font-size:40px;
+      margin-bottom:30px;
+    }
+
+    .contact-item{
+      margin-bottom:24px;
+    }
+
+    .contact-item span{
+      display:block;
+      color:#ff3c00;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .contact-item p,
+    .contact-item a{
+      color:#ddd;
+      text-decoration:none;
+      font-size:19px;
+      line-height:1.7;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      background:#0f0f0f;
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px 20px;
+      border-radius:16px;
+      color:white;
+      font-family:'Montserrat',sans-serif;
+      font-size:16px;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:160px;
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:35px 0;
+      text-align:center;
+      color:#8d8d8d;
+      background:#0b0b0b;
+    }
+
+    .blur-circle{
+      position:absolute;
+      width:400px;
+      height:400px;
+      border-radius:50%;
+      background:#ff3c00;
+      filter:blur(170px);
+      opacity:.13;
+      z-index:0;
+    }
+
+    .circle1{
+      top:120px;
+      left:-120px;
+    }
+
+    .circle2{
+      bottom:0;
+      right:-120px;
+    }
+
+    @keyframes zoomCar{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.12);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(60px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:1100px){
+      .services-grid,
+      .reviews-grid,
+      .stats-grid,
+      .about-grid,
+      .contact-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero h1{
+        font-size:60px;
+      }
+    }
+
+    @media(max-width:768px){
+      nav{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:46px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .services-grid,
+      .reviews-grid,
+      .stats-grid,
+      .about-grid,
+      .contact-grid,
+      .features{
+        grid-template-columns:1fr;
+      }
+
+      .section-title h2,
+      .about-content h2,
+      .cta h2{
+        font-size:40px;
+      }
+
+      section{
+        padding:90px 0;
+      }
+
+      .header-btn{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blur-circle circle1"></div>
+<div class="blur-circle circle2"></div>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <h2>DrivePoint</h2>
+      <span>АВТОСЕРВИС</span>
+    </div>
+
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#about">О нас</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a href="https://t.me/Nikit4ik09" class="header-btn">ЗАПИСАТЬСЯ</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-sub">Славянск-на-Кубани</div>
+
+      <h1>Ваш автомобиль в надёжных руках</h1>
+
+      <p>
+        Современный автосервис с гарантией качества, профессиональным оборудованием,
+        честными ценами и командой мастеров с опытом более 7 лет.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contacts" class="btn btn-primary">Записаться на ремонт</a>
+        <a href="tel:+79181234567" class="btn btn-outline">Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <h3>7+</h3>
+        <p>Лет опыта профессионального ремонта автомобилей</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>12 мес.</h3>
+        <p>Гарантия на выполненные работы и запчасти</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>3200+</h3>
+        <p>Довольных клиентов выбрали наш автосервис</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>99%</h3>
+        <p>Положительных отзывов от наших клиентов</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <span>Наши услуги</span>
+      <h2>Делаем всё, чтобы вы были в пути</h2>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1974&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Диагностика</h3>
+          <p>Компьютерная диагностика автомобиля и поиск неисправностей любой сложности.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?q=80&w=1974&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Ремонт двигателя</h3>
+          <p>Капитальный ремонт двигателя, устранение неисправностей и обслуживание.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1974&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Шиномонтаж</h3>
+          <p>Балансировка колёс, сезонная замена шин и ремонт дисков.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?q=80&w=2070&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Тормозная система</h3>
+          <p>Замена тормозных колодок, дисков и полное обслуживание системы.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Электрика</h3>
+          <p>Ремонт автоэлектрики, генераторов, стартеров и проводки.</p>
+          
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=2070&auto=format&fit=crop" alt="">
+        <div class="service-content">
+          <h3>Замена масла</h3>
+          <p>Быстрая замена масла и технических жидкостей автомобиля.</p>
+          
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="about-image" style="position:relative;overflow:hidden;background:#121212;border-radius:32px;min-height:620px;display:flex;align-items:center;justify-content:center;">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1883&auto=format&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;animation:zoomCar 10s ease-in-out infinite alternate;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55));"></div>
+        <div style="position:relative;z-index:2;text-align:center;padding:40px;">
+          <div style="font-size:72px;font-weight:800;color:white;line-height:1;">DRIVE</div>
+          <div style="font-size:72px;font-weight:800;color:#ff3c00;line-height:1;">POINT</div>
+          <p style="margin-top:20px;color:#d7d7d7;font-size:18px;line-height:1.8;max-width:420px;">
+            Современный автосервис с атмосферой премиального обслуживания и вниманием к каждой детали.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <h2>Честность и качество без компромиссов</h2>
+
+        <p>
+          Мы создавали DrivePoint как современный автосервис, где клиенту не навязывают
+          лишние услуги, а действительно помогают решить проблему автомобиля.
+        </p>
+
+        <p>
+          Используем современное оборудование, проверенные комплектующие и предоставляем
+          официальную гарантию на все виды работ.
+        </p>
+
+        <div class="features">
+
+          <div class="feature">
+            <h4>Опытные мастера</h4>
+            <p>Команда профессионалов с большим опытом ремонта автомобилей.</p>
+          </div>
+
+          <div class="feature">
+            <h4>Прозрачные цены</h4>
+            <p>Никаких скрытых платежей и лишних услуг.</p>
+          </div>
+
+          <div class="feature">
+            <h4>Гарантия</h4>
+            <p>До 12 месяцев гарантии на выполненные работы.</p>
+          </div>
+
+          <div class="feature">
+            <h4>Удобное расположение</h4>
+            <p>Сервис в центре города с парковкой для клиентов.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Не откладывайте ремонт на потом</h2>
+      <p>
+        Запишитесь прямо сейчас и получите бесплатную диагностику автомобиля
+        при первом обращении в наш автосервис.
+      </p>
+
+      <a href="#contacts" class="btn btn-primary">Получить скидку 10%</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+
+    <div class="section-title">
+      <span>Отзывы</span>
+      <h2>Нам доверяют владельцы автомобилей</h2>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <p>
+          Отличный сервис! Сделали диагностику быстро и качественно.
+          Всё подробно объяснили и не навязывали лишние услуги.
+        </p>
+
+        <div class="review-author">
+          <h4>Алексей</h4>
+          <span>Toyota Camry</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p>
+          Поменяли подвеску быстро и без проблем. Очень понравился подход
+          мастеров и отношение к клиенту.
+        </p>
+
+        <div class="review-author">
+          <h4>Дмитрий</h4>
+          <span>Kia Rio</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p>
+          Честные цены и профессиональный подход. Теперь обслуживаю
+          автомобиль только здесь.
+        </p>
+
+        <div class="review-author">
+          <h4>Игорь</h4>
+          <span>Hyundai Solaris</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container">
+
+    <div class="section-title">
+      <span>Контакты</span>
+      <h2>Запишитесь на ремонт автомобиля</h2>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-box">
+        <h3>Контактная информация</h3>
+
+        <div class="contact-item">
+          <span>Адрес</span>
+          <p>г. Славянск-на-Кубани, ул. Ленина, 178</p>
+        </div>
+
+        <div class="contact-item">
+          <span>Телефон</span>
+          <a href="tel:+79181234567">+7 (918) 123-45-67</a>
+        </div>
+
+        <div class="contact-item">
+          <span>График работы</span>
+          <p>Ежедневно: 08:00 — 20:00</p>
+        </div>
+
+        <div class="contact-item">
+          <span>Telegram</span>
+          <a href="https://t.me/Nikit4ik09">@drivepoint</a>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <h3>Оставить заявку</h3>
+
+        <form id="telegramForm">
+          <input type="text" placeholder="Ваше имя">
+          <input type="tel" placeholder="Номер телефона">
+          <input type="text" placeholder="Марка автомобиля">
+          <textarea placeholder="Что нужно сделать?"></textarea>
+
+          <button class="btn btn-primary" type="submit" style="border:none;cursor:pointer;">
+            Отправить заявку
+          </button>
+
+          <div id="formStatus" style="margin-top:10px;color:#ff3c00;font-weight:600;"></div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 DrivePoint — Профессиональный автосервис в Славянске-на-Кубани
+  </div>
+</footer>
+
+<script>
+  const TELEGRAM_BOT_TOKEN = '8309747557:AAEXk6DUtZYjVslJkG1CJT8IAC0ZE0PD9H8';
+
+  // ТВОЙ ID + ID ЗАКАЗЧИКА
+  const chatIds = [
+    '2142558668',
+    '2106749004'
+  ];
+
+  const form = document.getElementById('telegramForm');
+  const statusBlock = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const inputs = form.querySelectorAll('input, textarea');
+
+    const name = inputs[0].value;
+    const phone = inputs[1].value;
+    const car = inputs[2].value;
+    const problem = inputs[3].value;
+
+    const currentTime = new Date().toLocaleString('ru-RU');
+
+    const text =
+`🚗 Новая заявка!
+
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+🚘 Машина: ${car}
+🛠 Что нужно сделать: ${problem}
+
+🕒 Время: ${currentTime}`;
+
+    try {
+
+      for (const chatId of chatIds) {
+
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text
+          })
+        });
+
+      }
+
+      statusBlock.innerHTML = 'Заявка успешно отправлена!';
+      form.reset();
+
+    } catch (error) {
+
+      statusBlock.innerHTML = 'Ошибка отправки. Попробуйте позже.';
+      console.error(error);
+
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if(entry.isIntersecting){
+
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0px)';
+
+      }
+
+    })
+
+  }, {threshold:0.2});
+
+  document.querySelectorAll('.service-card, .review-card, .stat-card, .feature').forEach(el => {
+
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = '.8s ease';
+
+    observer.observe(el);
+
+  });
+
+</script>
+
+</body>
+</html>
